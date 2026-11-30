@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 /* Gedeelde kleuren, oppervlakken, schaduwen en maten: wijzigingen werken door op alle pagina's. */
 :root {
@@ -221,7 +221,7 @@ main:focus {
   top: 14px;
 }
 
-/* Eén knopstijl en zichtbare focus voor muis, aanraken en toetsenbord. */
+/* EÃ©n knopstijl en zichtbare focus voor muis, aanraken en toetsenbord. */
 .button {
   display: inline-flex;
   min-height: 50px;
@@ -3580,3 +3580,4 @@ input[type="radio"]:focus-visible {
     transition: none !important;
   }
 }
+
