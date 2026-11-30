@@ -2868,3 +2868,715 @@ body {
     -webkit-backdrop-filter: none;
   }
 }
+
+/* Premium glas: glas alleen op zwevende lagen; inhoudskaarten zijn rustig en bijna effen (prestaties en leesbaarheid). */
+:root {
+  --glass-fill: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.42));
+  --glass-fill-dense: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72));
+  --glass-filter: blur(24px) saturate(180%) brightness(1.02);
+  --glass-rim: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.25) 45%, rgba(109, 36, 49, 0.14));
+  --glass-depth:
+    0 1px 1px rgba(24, 23, 22, 0.04),
+    0 12px 32px -14px rgba(60, 24, 32, 0.22),
+    0 32px 64px -32px rgba(60, 24, 32, 0.18);
+  --glass-inner: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(24, 23, 22, 0.04);
+}
+
+body {
+  background:
+    radial-gradient(760px 520px at 6% 4%, rgba(109, 36, 49, 0.1), transparent 68%),
+    radial-gradient(820px 560px at 96% 30%, rgba(226, 160, 70, 0.12), transparent 68%),
+    radial-gradient(760px 540px at 14% 92%, rgba(44, 88, 60, 0.08), transparent 68%),
+    linear-gradient(180deg, #fdfcfa, #f8f5f0);
+  background-attachment: fixed;
+}
+
+/* Inhoudskaarten: geen blur, wel fijne diepte. */
+.product-card,
+.compact-dish,
+.radio-option,
+.quote-conditions,
+.button-outline,
+.button-secondary,
+.service-strip,
+.section-tinted,
+.site-footer {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.product-card {
+  background: #ffffff;
+  border: 0;
+  box-shadow: 0 0 0 1px rgba(24, 23, 22, 0.06), 0 1px 2px rgba(24, 23, 22, 0.04), 0 16px 32px -22px rgba(60, 24, 32, 0.22);
+}
+
+.compact-dish,
+.radio-option {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(24, 23, 22, 0.08);
+  box-shadow: var(--glass-inner), 0 1px 2px rgba(24, 23, 22, 0.04);
+}
+
+.button-outline,
+.button-secondary {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(24, 23, 22, 0.12);
+  box-shadow: var(--glass-inner), 0 1px 2px rgba(24, 23, 22, 0.05);
+}
+
+.service-strip,
+.section-tinted {
+  background: linear-gradient(180deg, rgba(244, 241, 236, 0.7), rgba(244, 241, 236, 0.4));
+}
+
+.site-footer {
+  background: linear-gradient(180deg, rgba(244, 241, 236, 0.4), rgba(234, 229, 221, 0.75));
+}
+
+/* Echte glaslagen met lichtrand (verloop-rand via masker). */
+.form-panel,
+.home-invitation,
+.menu-cta,
+.quote-selection-actions {
+  position: relative;
+  background: var(--glass-fill);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  border: 0;
+  box-shadow: var(--glass-depth), var(--glass-inner);
+}
+
+.form-panel {
+  background: var(--glass-fill-dense);
+}
+
+.quote-selection-actions {
+  position: sticky;
+}
+
+.form-panel::before,
+.home-invitation::before,
+.menu-cta::before,
+.quote-selection-actions::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--glass-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Header en navigatie: dunner, helderder glas. */
+.site-header {
+  background: rgba(253, 252, 250, 0.62);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 1px 0 rgba(24, 23, 22, 0.05), 0 8px 24px -18px rgba(60, 24, 32, 0.25);
+}
+
+.mobile-nav-panel {
+  background: rgba(253, 252, 250, 0.86);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-depth), var(--glass-inner);
+}
+
+.menu-category-nav {
+  background: var(--glass-fill);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: var(--glass-depth), var(--glass-inner), 0 0 0 1px rgba(24, 23, 22, 0.05);
+}
+
+.menu-category-nav a[aria-current="location"] {
+  background: linear-gradient(180deg, #86303f, var(--burgundy) 60%, var(--burgundy-dark));
+  border-color: transparent;
+  box-shadow: 0 8px 18px -8px rgba(109, 36, 49, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.hero-photo figcaption,
+.about-photo figcaption {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.4));
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 6px 18px -8px rgba(24, 23, 22, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Foto's: inwendige rand en zachte diepte. */
+.hero-photo,
+.about-photo {
+  box-shadow: var(--glass-depth), 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+/* Geselecteerde keuzes: glas met bordeauxaccent. */
+.compact-dish.is-selected,
+.radio-option:has(input:checked) {
+  background: linear-gradient(145deg, rgba(249, 239, 241, 0.95), rgba(255, 255, 255, 0.8));
+  border-color: rgba(109, 36, 49, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(109, 36, 49, 0.6), 0 10px 22px -12px rgba(109, 36, 49, 0.4);
+}
+
+/* Invoervelden: helder, met zachte inzet en duidelijke focus. */
+.field input,
+.field textarea {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(24, 23, 22, 0.2);
+  box-shadow: inset 0 1px 2px rgba(24, 23, 22, 0.05);
+}
+
+.field input:focus,
+.field textarea:focus {
+  background: #ffffff;
+  border-color: var(--burgundy);
+  box-shadow: 0 0 0 4px rgba(109, 36, 49, 0.14), 0 6px 16px -8px rgba(109, 36, 49, 0.3);
+}
+
+/* Premium typografie en ritme. */
+h1, h2 {
+  letter-spacing: -0.034em;
+}
+
+.eyebrow {
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+}
+
+.hero-note {
+  border-top-color: rgba(24, 23, 22, 0.1);
+}
+
+.dish-label {
+  backdrop-filter: none;
+  letter-spacing: 0.02em;
+}
+
+/* Icoontegels in glasstijl. */
+.service-item > svg,
+.contact-details dt {
+  background: var(--glass-fill-dense);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 16px -8px rgba(60, 24, 32, 0.28), var(--glass-inner), 0 0 0 1px rgba(24, 23, 22, 0.05);
+}
+
+/* Primaire knop: diepte en lichtrand. */
+.button-primary {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 18px -8px rgba(109, 36, 49, 0.55);
+}
+
+/* Scrollbare tekst op mobiel: gelijkmatige witruimte en rustige schaduwen. */
+@media (max-width: 640px) {
+  .form-panel,
+  .home-invitation,
+  .menu-cta {
+    box-shadow: 0 1px 1px rgba(24, 23, 22, 0.04), 0 14px 28px -16px rgba(60, 24, 32, 0.22), var(--glass-inner);
+  }
+  .site-header {
+    --glass-filter: blur(18px) saturate(170%);
+  }
+}
+
+/* Terugvallen zonder blur of bij voorkeur voor minder transparantie. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .form-panel, .home-invitation, .menu-cta, .quote-selection-actions, .site-header,
+  .mobile-nav-panel, .menu-category-nav {
+    background: rgba(255, 255, 255, 0.97);
+  }
+}
+
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .form-panel, .home-invitation, .menu-cta, .quote-selection-actions, .site-header,
+  .mobile-nav-panel, .menu-category-nav, .hero-photo figcaption, .about-photo figcaption {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .form-panel::before, .home-invitation::before, .menu-cta::before, .quote-selection-actions::before {
+    background: rgba(24, 23, 22, 0.25);
+  }
+}
+
+/* Formulieren: rustig, ruim en premium. Alleen vormgeving; gedrag en teksten blijven ongewijzigd. */
+.form-panel {
+  padding: clamp(24px, 3.4vw, 44px);
+  border-radius: 28px;
+}
+
+.form-grid {
+  gap: 26px 22px;
+}
+
+.field label,
+.radio-group legend,
+.audience-options legend {
+  margin-bottom: 9px;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.field input,
+.field textarea {
+  min-height: 56px;
+  padding: 14px 18px;
+  border: 1px solid rgba(24, 23, 22, 0.14);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 2px rgba(24, 23, 22, 0.04), 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-ui) var(--ease-out),
+    translate var(--duration-ui) var(--ease-out);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #8b857c;
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: rgba(24, 23, 22, 0.32);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.field input:focus,
+.field textarea:focus {
+  background: #ffffff;
+  border-color: var(--burgundy);
+  box-shadow: 0 0 0 4px rgba(109, 36, 49, 0.12), 0 10px 24px -14px rgba(109, 36, 49, 0.45);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+}
+
+.field textarea {
+  min-height: 160px;
+  line-height: 1.55;
+}
+
+.field input[type="date"],
+.field input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+
+.field:focus-within label {
+  color: var(--burgundy);
+}
+
+.field label {
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  background: #fffafa;
+  border-color: #b3202f !important;
+  box-shadow: 0 0 0 4px rgba(179, 32, 47, 0.1);
+}
+
+@keyframes error-in {
+  from { opacity: 0; translate: 0 -4px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.field-error {
+  animation: error-in 260ms var(--ease-expo) both;
+  margin-top: 8px;
+  font-size: 0.875rem;
+}
+
+.field-hint {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: #6b655d;
+}
+
+/* Keuzes als gesegmenteerde glazen pillen. */
+.radio-group {
+  gap: 8px;
+}
+
+.radio-option {
+  min-height: 52px;
+  padding: 12px 20px 12px 16px;
+  border-radius: 999px;
+  font-size: 0.96875rem;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-ui) var(--ease-out),
+    translate var(--duration-ui) var(--ease-out);
+}
+
+.radio-option:active {
+  scale: 0.985;
+}
+
+.audience-options {
+  margin-bottom: 30px;
+  padding: 5px;
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px;
+  border-radius: 999px;
+  background: rgba(24, 23, 22, 0.045);
+  box-shadow: inset 0 1px 2px rgba(24, 23, 22, 0.06);
+}
+
+.audience-options legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.audience-options .radio-option {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.audience-options .radio-option:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.audience-options .radio-option:has(input:checked) {
+  background: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px -8px rgba(24, 23, 22, 0.28), 0 0 0 1px rgba(109, 36, 49, 0.35);
+}
+
+.audience-options .radio-option:has(input:checked) span {
+  color: var(--burgundy);
+  font-weight: 600;
+}
+
+.audience-options .radio-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+}
+
+.audience-options .radio-option {
+  padding-inline: 22px;
+  position: relative;
+}
+
+.audience-options .radio-option:focus-within {
+  outline: 2.5px solid var(--burgundy);
+  outline-offset: 2px;
+}
+
+/* Selectievakjes en radio-knoppen. */
+input[type="checkbox"],
+input[type="radio"] {
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid rgba(24, 23, 22, 0.35);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 2px rgba(24, 23, 22, 0.06);
+}
+
+input[type="checkbox"]:hover,
+input[type="radio"]:hover {
+  border-color: var(--burgundy);
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  background: linear-gradient(180deg, #86303f, var(--burgundy));
+  border-color: var(--burgundy);
+  box-shadow: 0 4px 10px -4px rgba(109, 36, 49, 0.55);
+}
+
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible {
+  outline: 2.5px solid var(--burgundy);
+  outline-offset: 3px;
+}
+
+.form-consent {
+  margin-top: 30px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(24, 23, 22, 0.03);
+  border: 1px solid rgba(24, 23, 22, 0.06);
+}
+
+.check-label {
+  font-size: 0.96875rem;
+}
+
+.form-privacy-note {
+  font-size: 0.8125rem;
+  color: #6b655d;
+}
+
+/* Acties: rustige scheiding en volle aandacht voor de primaire knop. */
+.quote-actions {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid transparent;
+  background: linear-gradient(90deg, rgba(24, 23, 22, 0.12), rgba(24, 23, 22, 0.04) 60%, transparent) top / 100% 1px no-repeat;
+}
+
+.form-submit {
+  min-height: 56px;
+  min-width: 190px;
+  padding-inline: 34px;
+  font-size: 1.03125rem;
+}
+
+.form-status {
+  border-radius: 16px;
+  padding: 16px 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.form-status-error {
+  background: rgba(253, 241, 242, 0.85);
+  border: 1px solid rgba(179, 32, 47, 0.22);
+  box-shadow: 0 8px 20px -14px rgba(179, 32, 47, 0.4);
+}
+
+.turnstile-field {
+  margin-top: 28px;
+}
+
+.loading-icon {
+  animation: spin 800ms linear infinite;
+}
+
+/* Succesbericht. */
+.form-success {
+  padding-block: clamp(48px, 7vw, 76px);
+}
+
+.success-icon {
+  width: 68px;
+  height: 68px;
+  background: linear-gradient(145deg, #f1f8f3, #dcebe1);
+  box-shadow: 0 0 0 8px rgba(44, 88, 60, 0.08), 0 14px 28px -12px rgba(44, 88, 60, 0.45);
+}
+
+.request-reference strong {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(24, 23, 22, 0.1);
+  box-shadow: var(--glass-inner);
+}
+
+/* Offerte: stappen en voorwaarden. */
+.quote-steps li > span {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: var(--glass-inner), 0 1px 2px rgba(24, 23, 22, 0.05);
+}
+
+.quote-steps .is-current > span,
+.quote-steps .is-complete > span {
+  background: linear-gradient(180deg, #86303f, var(--burgundy));
+  box-shadow: 0 6px 14px -6px rgba(109, 36, 49, 0.6);
+}
+
+.quote-conditions {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.quote-conditions summary {
+  padding-block: 20px;
+}
+
+@media (max-width: 640px) {
+  .form-panel {
+    padding: 24px 18px;
+    border-radius: 24px;
+  }
+  .form-grid,
+  .contact-layout .form-grid,
+  .b2b-layout .form-grid {
+    gap: 22px;
+  }
+  .audience-options {
+    width: 100%;
+  }
+  .audience-options .radio-option {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 12px;
+  }
+  .form-submit {
+    min-width: 0;
+  }
+  .form-consent {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field-error,
+  .success-icon {
+    animation: none !important;
+  }
+}
+
+/* Zwevende labels: het label dient als placeholder en schuift omhoog bij focus of invoer. */
+.field {
+  position: relative;
+}
+
+.field > label {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  left: 19px;
+  max-width: calc(100% - 38px);
+  margin: 0;
+  overflow: hidden;
+  color: #6b655d;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform-origin: left top;
+  pointer-events: none;
+  transition:
+    translate 260ms var(--ease-expo),
+    scale 260ms var(--ease-expo),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.field input,
+.field textarea {
+  min-height: 60px;
+  padding: 26px 19px 9px;
+}
+
+.field textarea {
+  min-height: 168px;
+  padding-top: 30px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: transparent;
+}
+
+.field:focus-within > label,
+.field:has(input:not(:placeholder-shown)) > label,
+.field:has(textarea:not(:placeholder-shown)) > label,
+.field:has(input[type="date"]) > label {
+  translate: 0 -11px;
+  scale: 0.76;
+}
+
+.field:focus-within > label {
+  color: var(--burgundy);
+}
+
+.field:has([aria-invalid="true"]) > label {
+  color: #b3202f;
+}
+
+/* Browser-eigen datumweergave blijft verborgen tot het label is opgeschoven. */
+.field input[type="date"]:not(:focus):invalid::-webkit-datetime-edit {
+  color: var(--ink);
+}
+
+.field input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity var(--duration-fast);
+}
+
+.field input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+.field input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.field input[type="number"]::-webkit-inner-spin-button,
+.field input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Browser-autofill in dezelfde stijl. */
+.field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  box-shadow: inset 0 0 0 60px #fbf7f8, 0 0 0 1px rgba(109, 36, 49, 0.3);
+  transition: background-color 9999s;
+}
+
+.field-hint,
+.field-error {
+  padding-inline: 4px;
+}
+
+/* Strakker, schoner formulierpaneel. */
+.form-panel {
+  border-radius: 30px;
+}
+
+.form-grid {
+  gap: 18px;
+}
+
+.field input,
+.field textarea {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.radio-group legend {
+  margin-bottom: 10px;
+  color: #6b655d;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.tableware-options {
+  margin-top: 24px;
+}
+
+@media (max-width: 640px) {
+  .field > label {
+    font-size: 1rem;
+    top: 18px;
+  }
+  .field input,
+  .field textarea {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field > label {
+    transition: none !important;
+  }
+}
