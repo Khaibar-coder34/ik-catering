@@ -9,7 +9,7 @@
     "note": "Vanaf {catering.minPeople} personen · Minimaal {catering.leadDays} dagen vooraf aanvragen",
     "image": "/images/catering/hero.webp",
     "imageAlt": "Een Indiase maaltijd met curry, rijst en brood",
-    "imageCaption": "Sfeerbeeld",
+    "imageCaption": "",
     "services": [
       {
         "icon": "utensils",
