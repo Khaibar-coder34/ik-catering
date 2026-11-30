@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { Check, LoaderCircle } from "lucide-react";
@@ -51,7 +51,7 @@ export function RequestForm(props: RequestFormProps) {
     const shared = { id: idFor(name), name, required: true, "aria-invalid": errors[name] ? true as const : undefined, "aria-describedby": describedBy };
     return <div className={`field${options.full ? " field-full" : ""}`} key={name}>
       <label htmlFor={idFor(name)}>{copy.fields[name]}<span aria-hidden="true"> *</span></label>
-      {options.type === "textarea" ? <textarea {...shared} rows={5} maxLength={4000} /> : <input {...shared} type={options.type ?? "text"} autoComplete={options.autocomplete} min={options.min} maxLength={options.maxLength ?? 100} />}
+      {options.type === "textarea" ? <textarea {...shared} placeholder=" " rows={5} maxLength={4000} /> : <input {...shared} placeholder=" " type={options.type ?? "text"} autoComplete={options.autocomplete} min={options.min} maxLength={options.maxLength ?? 100} />}
       {options.hint && <p className="field-hint" id={hintId}>{options.hint}</p>}
       {errors[name] && <p className="field-error" id={errorId}>{errors[name]}</p>}
     </div>;
@@ -113,7 +113,6 @@ export function RequestForm(props: RequestFormProps) {
     if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
     if (errors[target.name]) setErrors((current) => { const next = { ...current }; delete next[target.name]; return next; });
   }}>
-    <p className="field-hint required-note">{copy.requiredNote}</p>
     {kind === "quote" && <fieldset className="radio-group audience-options" disabled={pending}>
       <legend>{copy.audienceLabel}</legend>
       {(Object.keys(copy.audiences) as Audience[]).map((option) => <label className="radio-option" key={option}>
